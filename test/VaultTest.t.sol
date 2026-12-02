@@ -62,4 +62,39 @@ contract VaultTest is Test {
     // Son solde doit rester a zero
     assertEq(vault.balances(address(attacker)), 0);
     }
+
+    function testDeposit() public {
+
+      vm.deal(address(this), 7 ether);
+      
+      vault.deposit{value: 2 ether}();
+
+      assertEq(vault.balances(address(this)), 7 ether);
+      assertEq(address(vault).balance, 7 ether);
+      }
+
+    function testDepositZeroReverts() public {
+      vm.expectRevert("Montant invalide");
+
+      vault.deposit{value: 0}();
+      }
+    function testWithdraw() public {
+      uint256 initialBalance = address(this).balance;
+
+      vault.withdraw();
+
+      assertEq(vault.balances(address(this)), 0);
+      assertEq(address(vault).balance, 0);
+      assertEq(address(this).balance, initialBalance + 5 ether);
+      }
+    receive() external payable {}
+
+    function testWithdrawWithoutBalanceReverts() public {
+      address user = address(0x1234);
+
+      vm.prank(user);
+      vm.expectRevert("Solde insuffisant");
+
+      vault.withdraw();
+      } 
 }
