@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity 0.8.39;
 
 import "./TxOriginVulnerable.sol";
 
 contract TxOriginAttacker {
 
-    TxOriginVulnerable public target;
+    TxOriginVulnerable public immutable target;
 
     constructor(address _target) {
         target = TxOriginVulnerable(_target);

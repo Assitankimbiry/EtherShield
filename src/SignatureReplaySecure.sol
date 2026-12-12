@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity 0.8.39;
 
 contract SignatureReplaySecure {
-    address public signer;
+    address public immutable signer;
 
     mapping(address => uint256) public balances;
     mapping(address => uint256) public nonces;
